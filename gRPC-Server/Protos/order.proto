@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+option csharp_namespace = "gRPC_Server";
+
+// The order service definition.
+service Order {
+  // Place an order
+  rpc PlaceOrder (OrderRequest) returns (OrderResponse);
+}
+
+// The request message
+message OrderRequest {
+  int32 productId = 1;
+  int32 quantity = 2;
+}
+
+// The response message
+message OrderResponse {
+  string orderId = 1;
+}
